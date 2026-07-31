@@ -52,6 +52,16 @@ const BREADS = [
 ];
 
 export default function Collection({ onSelectBread }) {
+  const handleOrderNow = (bread) => {
+    if (onSelectBread) {
+      onSelectBread(bread);
+    }
+    const element = document.getElementById('where-to-buy');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section id="collection" className="py-16 sm:py-24 lg:py-36 bg-[#FAF4E8]">
       {/* Section Header */}
@@ -71,7 +81,7 @@ export default function Collection({ onSelectBread }) {
         </div>
       </div>
 
-      {/* Editorial Bread Moments - Minimal 1-Line Description & Emphasized CTA */}
+      {/* Editorial Bread Moments - Minimal Copy & Left-Aligned Chocolate Brown CTA */}
       <div className="space-y-8 sm:space-y-20 lg:space-y-32 max-w-7xl mx-auto px-3 sm:px-6 lg:px-12">
         {BREADS.map((bread) => {
           const isRight = bread.imagePosition === 'right';
@@ -96,7 +106,7 @@ export default function Collection({ onSelectBread }) {
                 />
               </div>
 
-              {/* Minimal Copy & Emphasized CTA Button */}
+              {/* Minimal Copy & Left-Aligned Chocolate Brown CTA Button */}
               <div className="w-1/2 p-4 sm:p-10 lg:p-14 flex flex-col justify-between space-y-3 sm:space-y-6">
                 <div className="space-y-2 sm:space-y-3">
                   <h3 className="font-serif text-lg sm:text-4xl lg:text-5xl font-normal text-[#2E211A] leading-tight">
@@ -108,13 +118,13 @@ export default function Collection({ onSelectBread }) {
                   </p>
                 </div>
 
-                {/* Emphasized High-Contrast Order CTA Button */}
-                <div>
+                {/* Left-Aligned Chocolate Brown Navbar Color CTA Button */}
+                <div className="flex justify-start">
                   <button
-                    onClick={() => onSelectBread(bread)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 py-2.5 px-4 sm:py-3.5 sm:px-7 bg-[#2E211A] text-white text-[9px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] font-mono font-bold rounded-xl hover:bg-[#2E211A]/90 transition-all shadow-md cursor-pointer border border-[#2E211A]"
+                    onClick={() => handleOrderNow(bread)}
+                    className="inline-flex items-center justify-center space-x-2 py-2.5 px-4 sm:py-3.5 sm:px-7 bg-[#2E211A] text-white text-[9px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] font-mono font-bold rounded-xl hover:bg-[#2E211A]/90 transition-all shadow-md cursor-pointer border border-[#2E211A]"
                   >
-                    <span>Order via Quick Commerce</span>
+                    <span>Order Now</span>
                     <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4" />
                   </button>
                 </div>
